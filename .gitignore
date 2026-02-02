@@ -1,0 +1,47 @@
+# Go
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+go.work
+
+# Pulumi
+.pulumi/
+*.stack.yaml
+Pulumi.*.yaml
+!Pulumi.dev.yaml
+!Pulumi.prod.yaml
+!Pulumi.yaml
+
+# Environment files with secrets
+infra/backend/*.env
+!infra/backend/*.env.example
+# Explicit ignores for dev backend credentials
+infra/backend/dev.env
+infra/backend/*.key.json
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Build artifacts
+function-source.zip
+*.zip
+
+# Logs
+*.log
+
+# Credentials
+*.json
+!go.mod
+!go.sum

@@ -1,0 +1,4 @@
+config:
+  gcp:project: your-prod-project-id
+  pulumi-mock-server:functionName: mock-server-prod
+  pulumi-mock-server:region: us-central1

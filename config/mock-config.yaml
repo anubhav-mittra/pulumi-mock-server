@@ -1,0 +1,75 @@
+routes:
+  # Simple GET endpoint
+  - method: GET
+    path: /api/health
+    status: 200
+    headers:
+      Content-Type: application/json
+    body:
+      status: "healthy"
+      timestamp: "2026-02-02T00:00:00Z"
+
+  # GET endpoint with delay (body loaded from file)
+  - method: GET
+    path: /api/users
+    status: 200
+    delay: 200ms
+    bodyFile: "bodies/users.json"
+
+  # POST endpoint
+  - method: POST
+    path: /api/users
+    status: 201
+    headers:
+      Content-Type: application/json
+    body:
+      message: "User created"
+      id: 123
+
+  # GET endpoint with Firestore read
+  - method: GET
+    path: /api/data
+    status: 200
+    firestore:
+      read:
+        collection: "mock_data"
+        document: "example"
+    # If Firestore read succeeds, its data will be returned as response body
+
+  # POST endpoint with Firestore write (store selected request fields)
+  - method: POST
+    path: /api/data
+    status: 200
+    firestore:
+      write:
+        collection: "mock_data"
+        document: "example"
+        data:
+          key: "value"
+          timestamp: "2026-02-02T00:00:00Z"
+        requestFields:
+          - "body"
+          - "header:X-Request-ID"
+          - "query:trace_id"
+    body:
+      message: "Data written successfully"
+
+  # PUT endpoint
+  - method: PUT
+    path: /api/users/123
+    status: 200
+    body:
+      message: "User updated"
+
+  # DELETE endpoint
+  - method: DELETE
+    path: /api/users/123
+    status: 204
+
+  # Error response example
+  - method: GET
+    path: /api/error
+    status: 500
+    body:
+      error: "Internal server error"
+      code: "ERR_500"

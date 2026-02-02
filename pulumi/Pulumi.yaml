@@ -1,0 +1,3 @@
+name: pulumi-mock-server
+runtime: go
+description: Mock HTTP API server on GCP Cloud Functions Gen 2
